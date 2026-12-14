@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ça dit quoi ? - Affaire Epstein</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <button id="fullscreen-btn" type="button" title="Passer en plein écran">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+    </svg>
+  </button>
+
+  <div class="tv-stage" id="stage">
+    <video id="bg-video" src="assets/fond-V1.mp4" autoplay loop muted playsinline></video>
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+         xmlns:xlink="http://www.w3.org/1999/xlink"
+         viewBox="0 0 1920 1080"
+         preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <clipPath id="__lottie_element_559">
+          <rect width="1920" height="1080" x="0" y="0"></rect>
+        </clipPath>
+      </defs>
+
+            <g clip-path="url(#__lottie_element_559)">
+        <rect x="233" y="125" width="264" height="79" fill="rgb(255,53,53)" />
+        <rect x="165" y="96" width="332" height="70" fill="rgb(255,255,255)" />
+
+        <text id="live-clock"
+              x="365"
+              y="149.6"
+              fill="rgb(24,24,24)"
+              font-size="56"
+              font-family="MADE TOMMY, sans-serif"
+              font-weight="900"
+              letter-spacing="-2"
+              text-anchor="middle">00 : 00</text>
+
+        <text x="365"
+              y="192.3"
+              fill="rgb(255,255,255)"
+              font-size="21"
+              font-family="MADE TOMMY, sans-serif"
+              font-weight="800"
+              letter-spacing="4"
+              text-anchor="middle">EN DIRECT</text>
+      </g>
+
+    </svg>
+
+    <div class="broadcast-layer">
+        <img src="assets/logo.webp" alt="Logo Ça dit quoi ?" class="channel-logo" />
+
+        <div class="topic-pill visible" id="tv-topic">
+          <span>Dossier spécial - L'affaire Epstein</span>
+        </div>
+
+      <div class="media-stage" id="tv-media-stage"></div>
+
+      <div class="lower-third" id="tv-lower-third">
+        <div class="lt-tag" id="lt-tag">Intervenant</div>
+        <div class="lt-main">
+          <div class="lt-name" id="lt-name">Nom</div>
+          <div class="lt-role" id="lt-role">Fonction</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="remote-app">
+    <div class="remote-header">
+      <div class="remote-top-row">
+        <div class="remote-title">Régie Plateau - Epstein</div>
+        <div class="conn-badge" id="conn-badge">
+          <span class="conn-dot"></span>
+          <span id="conn-text">Connexion Mac...</span>
+        </div>
+      </div>
+      <div class="live-status-bar">
+        <span>À l'antenne : <strong id="current-status">Fond seul</strong></span>
+        <button type="button" class="r-btn topic-toggle-btn" data-action="toggle-topic">Bandeau Sujet</button>
+      </div>
+    </div>
+
+    <div class="remote-section">
+      <div class="section-head">
+        <div>
+          <div class="section-num">Présentation</div>
+          <div class="section-name">Lou-Ann</div>
+        </div>
+      </div>
+      <div class="btn-grid single">
+        <button type="button" class="r-btn" data-lt="louann">Afficher bandeau Lou-Ann<small>Présentatrice</small></button>
+      </div>
+    </div>
+
+    <div class="remote-section">
+      <div class="section-head">
+        <div>
+          <div class="section-num">Passage 1 - Témoin</div>
+          <div class="section-name">Manon</div>
+        </div>
+      </div>
+      <div class="btn-grid">
+        <button type="button" class="r-btn" data-lt="manon">Bandeau Manon<small>Témoin - Ancienne employée</small></button>
+        <button type="button" class="r-btn" data-media="carte-visite">Carte de visite<small>Carton Ghislaine Maxwell</small></button>
+      </div>
+    </div>
+
+    <div class="remote-section">
+      <div class="section-head">
+        <div>
+          <div class="section-num">Passage 2 - Experte</div>
+          <div class="section-name">Charline</div>
+        </div>
+      </div>
+      <div class="btn-grid">
+        <button type="button" class="r-btn" data-lt="charline">Bandeau Charline<small>Experte en pédocriminalité</small></button>
+        <button type="button" class="r-btn" data-media="charline-steps" data-step="1">Schéma - Étape 1<small>Isolement & vulnérabilité</small></button>
+        <button type="button" class="r-btn" data-media="charline-steps" data-step="2">Étape 2<small>Séduction & valorisation</small></button>
+        <button type="button" class="r-btn" data-media="charline-steps" data-step="3">Étape 3<small>Conditionnement psychologique</small></button>
+        <button type="button" class="r-btn span-2" data-media="charline-steps" data-step="4">Étape 4 (Tout afficher)<small>Contrôle & silence</small></button>
+      </div>
+    </div>
+
+    <div class="remote-section">
+      <div class="section-head">
+        <div>
+          <div class="section-num">Passage 3 - Scientifique</div>
+          <div class="section-name">Jade</div>
+        </div>
+      </div>
+      <div class="btn-grid">
+        <button type="button" class="r-btn" data-lt="jade">Bandeau Jade<small>Traumatismes psychologiques</small></button>
+        <button type="button" class="r-btn" data-media="lancet">Étude The Lancet (2019)<small>Page 1 + Chiffres clés</small></button>
+      </div>
+    </div>
+
+    <div class="remote-section">
+      <div class="section-head">
+        <div>
+          <div class="section-num">Passage 4 - Ami</div>
+          <div class="section-name">Tristan</div>
+        </div>
+      </div>
+      <div class="btn-grid">
+        <button type="button" class="r-btn" data-lt="tristan">Bandeau Tristan<small>Proche de Jeffrey Epstein</small></button>
+        <button type="button" class="r-btn" data-media="tristan-1">Montage photo 1<small>Tristan & Epstein (1/2)</small></button>
+        <button type="button" class="r-btn span-2" data-media="tristan-2">Montage photo 2<small>Tristan & Epstein (2/2)</small></button>
+      </div>
+    </div>
+
+    <div class="remote-section">
+      <div class="section-head">
+        <div>
+          <div class="section-num">Passage 5 - Témoin</div>
+          <div class="section-name">Anaïs</div>
+        </div>
+      </div>
+      <div class="btn-grid">
+        <button type="button" class="r-btn" data-lt="anais">Bandeau Anaïs<small>Témoin - Ancienne masseuse</small></button>
+        <button type="button" class="r-btn" data-media="j-house">Propriété d'Epstein<small>Résidence de Palm Beach</small></button>
+      </div>
+    </div>
+
+
+    <div class="remote-section">
+      <div class="section-head">
+        <div>
+          <div class="section-num">Passage 6 - Expert</div>
+          <div class="section-name">Loan</div>
+        </div>
+      </div>
+      <div class="btn-grid single">
+        <button type="button" class="r-btn" data-lt="loan">Bandeau Loan<small>Expert en pédocriminalité</small></button>
+      </div>
+    </div>
+
+    <div class="remote-section">
+      <div class="section-head">
+        <div>
+          <div class="section-num">Passage 7 - Scientifique</div>
+          <div class="section-name">Élyne</div>
+        </div>
+      </div>
+      <div class="btn-grid">
+        <button type="button" class="r-btn" data-lt="elyne">Bandeau Élyne<small>Psychologie sociale</small></button>
+        <button type="button" class="r-btn" data-media="elyne-steps" data-step="1">Leviers - Étape 1<small>Effet de statut & pouvoir</small></button>
+        <button type="button" class="r-btn" data-media="elyne-steps" data-step="2">Étape 2<small>Conformisme (Asch, 1951)</small></button>
+        <button type="button" class="r-btn" data-media="elyne-steps" data-step="3">Étape 3<small>Soumission (Milgram, 1963)</small></button>
+        <button type="button" class="r-btn span-2" data-media="elyne-steps" data-step="4">Étape 4 (Tout afficher)<small>Effet de témoin</small></button>
+      </div>
+    </div>
+
+    <div class="remote-dock">
+      <button type="button" class="dock-btn dock-clear-media" data-action="hide-media">Masquer média</button>
+      <button type="button" class="dock-btn dock-clear-all" data-action="clear-all">Tout masquer</button>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
