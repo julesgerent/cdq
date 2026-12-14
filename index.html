@@ -14,7 +14,7 @@
   </button>
 
   <div class="tv-stage" id="stage">
-    <video id="bg-video" src="assets/fond-V1.mp4" autoplay loop muted playsinline></video>
+    <video id="bg-video" src="assets/fond-V2.mp4" autoplay loop muted playsinline></video>
 
     <svg xmlns="http://www.w3.org/2000/svg"
          xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -60,6 +60,12 @@
         </div>
 
       <div class="media-stage" id="tv-media-stage"></div>
+
+      <div class="reportage-layer" id="tv-reportage">
+        <video id="reportage-video" src="assets/reportage.mov" playsinline preload="auto"></video>
+        <div class="reportage-badge">REPORTAGE - L'AFFAIRE EPSTEIN</div>
+      </div>
+
 
       <div class="lower-third" id="tv-lower-third">
         <div class="lt-tag" id="lt-tag">Intervenant</div>
@@ -151,6 +157,19 @@
         <button type="button" class="r-btn" data-lt="tristan">Bandeau Tristan<small>Proche de Jeffrey Epstein</small></button>
         <button type="button" class="r-btn" data-media="tristan-1">Montage photo 1<small>Tristan & Epstein (1/2)</small></button>
         <button type="button" class="r-btn span-2" data-media="tristan-2">Montage photo 2<small>Tristan & Epstein (2/2)</small></button>
+      </div>
+    </div>
+
+    <div class="remote-section">
+      <div class="section-head">
+        <div>
+          <div class="section-num">Magnétoscope • Après Tristan</div>
+          <div class="section-name">Reportage</div>
+        </div>
+      </div>
+      <div class="btn-grid">
+        <button type="button" class="r-btn" data-media="reportage">Lancer le reportage<small>Plein écran avec son</small></button>
+        <button type="button" class="r-btn" data-action="restart-reportage">Relancer au début<small>Remettre à 00:00</small></button>
       </div>
     </div>
 

@@ -58,6 +58,8 @@ const ltTagEl = document.getElementById("lt-tag");
 const ltNameEl = document.getElementById("lt-name");
 const ltRoleEl = document.getElementById("lt-role");
 const mediaStageEl = document.getElementById("tv-media-stage");
+const reportageLayerEl = document.getElementById("tv-reportage");
+const reportageVideoEl = document.getElementById("reportage-video");
 
 function updateClock() {
   const now = new Date();
@@ -276,28 +278,43 @@ function applyTVState(nextState) {
     ltEl.classList.remove("visible");
   }
 
-  if (state.media) {
-    if (renderedMediaKey !== state.media) {
-      renderedMediaKey = state.media;
-      mediaStageEl.classList.remove("visible");
-      mediaStageEl.innerHTML = renderMediaHTML(state.media, 0);
-      requestAnimationFrame(() => {
-        mediaStageEl.classList.add("visible");
-        requestAnimationFrame(() => {
-          mediaStageEl.querySelectorAll(".step-item").forEach((el, idx) => {
-            el.classList.toggle("active", state.step >= idx + 1);
-          });
-        });
-      });
-    } else {
-      mediaStageEl.classList.add("visible");
-      mediaStageEl.querySelectorAll(".step-item").forEach((el, idx) => {
-        el.classList.toggle("active", state.step >= idx + 1);
-      });
-    }
-  } else {
+  if (state.media === "reportage") {
     renderedMediaKey = null;
     mediaStageEl.classList.remove("visible");
+    reportageLayerEl.classList.add("visible");
+    if (reportageVideoEl.paused) {
+      reportageVideoEl.play().catch(() => {});
+    }
+  } else {
+    if (!reportageVideoEl.paused) {
+      reportageVideoEl.pause();
+    }
+    reportageVideoEl.currentTime = 0;
+    reportageLayerEl.classList.remove("visible");
+
+    if (state.media) {
+      if (renderedMediaKey !== state.media) {
+        renderedMediaKey = state.media;
+        mediaStageEl.classList.remove("visible");
+        mediaStageEl.innerHTML = renderMediaHTML(state.media, 0);
+        requestAnimationFrame(() => {
+          mediaStageEl.classList.add("visible");
+          requestAnimationFrame(() => {
+            mediaStageEl.querySelectorAll(".step-item").forEach((el, idx) => {
+              el.classList.toggle("active", state.step >= idx + 1);
+            });
+          });
+        });
+      } else {
+        mediaStageEl.classList.add("visible");
+        mediaStageEl.querySelectorAll(".step-item").forEach((el, idx) => {
+          el.classList.toggle("active", state.step >= idx + 1);
+        });
+      }
+    } else {
+      renderedMediaKey = null;
+      mediaStageEl.classList.remove("visible");
+    }
   }
 }
 
@@ -418,6 +435,17 @@ if (mode === "tv") {
     state.topicVisible = !state.topicVisible;
     pushState();
   });
+
+  document.querySelector("[data-action='restart-reportage']").addEventListener("click", () => {
+    state.media = null;
+    pushState();
+    setTimeout(() => {
+      state.media = "reportage";
+      state.step = 1;
+      pushState();
+    }, 150);
+  });
+
 
   document.querySelector("[data-action='hide-media']").addEventListener("click", () => {
     state.media = null;
